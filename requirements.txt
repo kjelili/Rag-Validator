@@ -1,0 +1,12 @@
+# Use Python 3.11 or 3.12. Python 3.13 may require Rust to build tokenizers.
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+pydantic==2.8.2
+qdrant-client==1.12.0
+sentence-transformers==3.0.1
+transformers==4.44.2
+torch>=2.2.0
+numpy==1.26.4
+python-dotenv==1.0.1
+sqlalchemy==2.0.34
+python-multipart==0.0.9

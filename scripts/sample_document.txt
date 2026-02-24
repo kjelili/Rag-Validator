@@ -1,0 +1,55 @@
+================================================================================
+SAMPLE DOCUMENT – Acme Corp Employee Policy (for testing RAG Truth Validator)
+================================================================================
+This is a human-readable summary of the chunks used by ingest_sample_document.py.
+Use it to write "answers" that are either grounded (match this) or hallucinated
+(wrong numbers/dates) so you can see the validator flag them.
+
+--------------------------------------------------------------------------------
+Page 1 – Annual leave
+--------------------------------------------------------------------------------
+Acme Corp offers 20 days annual leave per year, plus public holidays.
+
+--------------------------------------------------------------------------------
+Page 2 – Pension
+--------------------------------------------------------------------------------
+The company contributes 5% of base salary to the pension scheme.
+
+--------------------------------------------------------------------------------
+Page 3 – Remote work
+--------------------------------------------------------------------------------
+Remote work is allowed up to 2 days per week with manager approval.
+
+--------------------------------------------------------------------------------
+Page 4 – Probation
+--------------------------------------------------------------------------------
+The probation period is 90 days for all new employees.
+
+--------------------------------------------------------------------------------
+Page 5 – Notice period
+--------------------------------------------------------------------------------
+Notice period during probation is 1 week; after probation it is 4 weeks.
+
+--------------------------------------------------------------------------------
+Page 6 – Health insurance
+--------------------------------------------------------------------------------
+Health insurance covers the employee and up to 2 dependants.
+
+================================================================================
+HOW TO TEST
+================================================================================
+1. Index this document:
+   python scripts/ingest_sample_document.py
+
+2. Validate a GROUNDED answer (should get high score, green claims):
+   "Acme Corp offers 20 days annual leave. The company contributes 5% to the
+    pension scheme. Remote work is allowed up to 2 days per week. Probation
+    is 90 days. Notice during probation is 1 week; after probation it is 4 weeks.
+    Health insurance covers the employee and up to 2 dependants."
+
+3. Validate a HALLUCINATED answer (should get lower score, red claims):
+   "Employees get 25 days leave and 10% pension. Probation is 60 days and
+    notice is 2 weeks. Health insurance covers 5 dependants."
+   (Wrong: 20 days not 25, 5% not 10%, 90 days not 60, 1/4 weeks not 2, 2 not 5.)
+
+================================================================================
